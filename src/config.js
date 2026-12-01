@@ -1,4 +1,8 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'node:url';
+
+// Always load the .env next to package.json, no matter which folder the bot is started from.
+dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)), quiet: true });
 
 export function requireEnv(name) {
   const value = process.env[name]?.trim();
