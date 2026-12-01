@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bot Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="login" class="login hidden">
+      <div class="login-card">
+        <div class="login-logo">🛡️</div>
+        <h1>Bot Dashboard</h1>
+        <p>Log in with Discord to manage your server. You need <b>Manage Server</b> permission.</p>
+        <a class="btn btn-discord" href="/login">Log in with Discord</a>
+      </div>
+    </div>
+
+    <div id="app" class="app hidden">
+      <aside class="sidebar">
+        <div class="brand"><img id="bot-avatar" alt="" /><span id="bot-name">Dashboard</span></div>
+        <label class="field-label" for="guild-select">Server</label>
+        <select id="guild-select"></select>
+        <nav id="tabs">
+          <button data-tab="overview" class="active">📊 Overview</button>
+          <button data-tab="moderation">🛡️ Moderation</button>
+          <button data-tab="tickets">🎫 Tickets</button>
+          <button data-tab="levels">⭐ Levels</button>
+          <button data-tab="voice">🎙️ Voice</button>
+          <button data-tab="announce">📢 Announce</button>
+          <button data-tab="settings">⚙️ Settings</button>
+          <button data-tab="gifs" id="gifs-tab" class="hidden">🏷️ GIFs</button>
+        </nav>
+        <div class="me">
+          <img id="me-avatar" alt="" />
+          <span id="me-name"></span>
+          <button id="logout" class="btn btn-ghost btn-sm" title="Log out">Log out</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <img id="guild-icon" alt="" />
+          <div>
+            <h2 id="guild-name"></h2>
+            <span id="guild-members" class="muted"></span>
+          </div>
+          <button id="refresh" class="btn btn-ghost btn-sm">↻ Refresh</button>
+        </header>
+        <div id="content"></div>
+      </main>
+    </div>
+
+    <div id="empty" class="login hidden">
+      <div class="login-card">
+        <div class="login-logo">🤔</div>
+        <h1>No servers found</h1>
+        <p>The bot isn't in any server where you have <b>Manage Server</b>. Invite the bot or ask an admin.</p>
+        <button class="btn btn-ghost" onclick="logout()">Log out</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

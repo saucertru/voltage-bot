@@ -1,0 +1,7 @@
+{
+  "_readme": "Paste GIF links (ending in .gif, e.g. Tenor/GIPHY 'Copy GIF link' or a Discord attachment link) into the lists below. A random one is picked each time. If a list is empty, the bot searches GIPHY instead (needs GIPHY_API_KEY in .env). Changes apply instantly, no restart needed.",
+  "femboy": [],
+  "catboy": [],
+  "tomgirl": [],
+  "eboy": []
+}
