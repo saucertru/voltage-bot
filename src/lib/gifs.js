@@ -30,7 +30,14 @@ async function searchGiphy(term) {
   url.search = new URLSearchParams({ api_key: key, q: term, limit: '30', rating: 'pg', lang: 'en' });
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
-    if (!res.ok) throw new Error(`GIPHY returned ${res.status}`);
+    if (!res.ok) {
+      const why = {
+        401: 'your GIPHY_API_KEY is wrong or was regenerated. Copy the current API key (not SDK) from developers.giphy.com into .env and restart',
+        403: 'your GIPHY_API_KEY is wrong, disabled, or an SDK key. Use an API key from developers.giphy.com and restart',
+        429: 'you hit GIPHY\'s hourly limit (beta keys are small). Wait an hour, or add your own GIFs to gifs.json',
+      }[res.status];
+      throw new Error(why ? `${res.status}: ${why}` : `GIPHY returned ${res.status}`);
+    }
     const { data } = await res.json();
     const urls = (data ?? []).map((g) => g.images?.original?.url).filter(Boolean);
     cache.set(term, { urls, at: Date.now() });
